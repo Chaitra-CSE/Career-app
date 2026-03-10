@@ -1,0 +1,24 @@
+{
+  "name": "career-discovery-platform",
+  "version": "1.0.0",
+  "description": "Digital Mentorship & Career Discovery for Rural Students",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "prod": "node server-production.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "bcrypt": "^5.1.1",
+    "express-session": "^1.17.3",
+    "fs-extra": "^11.1.1",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["career", "education", "rural", "mentorship"],
+  "author": "",
+  "license": "ISC"
+}

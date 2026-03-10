@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "username": "xyz",
+    "password": "$2b$10$2lhZ3XQUoY3qOE6JHThSbud0qj5VmsR2/NDPoLrAhpuyoX3AxpHY6",
+    "fullname": "xyz",
+    "village": "Hasan",
+    "interests": [
+      "Technology"
+    ],
+    "assessment_answers": null,
+    "recommended_careers": null,
+    "created_at": "2026-03-08T12:37:36.645Z"
+  }
+]

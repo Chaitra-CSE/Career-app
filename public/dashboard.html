@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Career Discovery 3D Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 3D Animated Background -->
+  <div class="bg-sphere sphere-1"></div>
+  <div class="bg-sphere sphere-2"></div>
+  <div class="bg-sphere sphere-3"></div>
+  <div class="bg-grid"></div>
+
+  <!-- 3D Header -->
+  <header class="header-3d">
+    <div class="header-content">
+      <h1 class="glitch-text" data-text="Digital Mentorship">Digital Mentorship</h1>
+      <p class="subtitle-3d">Empowering Rural Students in 6 Languages</p>
+    </div>
+    
+    <div class="header-controls">
+      <div class="user-info-3d" id="userInfo">
+        <div class="user-avatar-3d">
+          <span id="userInitial">U</span>
+        </div>
+        <span class="user-name-3d" id="userName">Loading...</span>
+        <button class="logout-btn-3d" onclick="Auth.logout()">
+          <span class="icon">🚪</span>
+        </button>
+      </div>
+      
+      <!-- 3D Language Selector -->
+      <div class="language-selector-3d">
+        <button class="language-btn-3d" onclick="App.toggleLanguageDropdown()">
+          <span class="globe-icon">🌐</span>
+          <span id="currentLanguage">English</span>
+          <span class="arrow-3d">▼</span>
+        </button>
+        <div id="languageDropdown" class="language-dropdown-3d">
+          <div class="language-search-3d">
+            <input type="text" id="languageSearch" placeholder="🔍 Search language..." onkeyup="App.filterLanguages()">
+          </div>
+          <div class="language-list-3d" id="languageList"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 3D Floating Elements -->
+    <div class="floating-icons">
+      <div class="float-icon">💻</div>
+      <div class="float-icon">🌾</div>
+      <div class="float-icon">🏥</div>
+      <div class="float-icon">🎨</div>
+    </div>
+  </header>
+
+  <!-- 3D Navigation -->
+  <nav class="nav-3d">
+    <button class="nav-btn-3d active" onclick="App.showSection('career')" data-translate="Career Discovery">
+      <span class="nav-icon">🔍</span>
+      <span class="nav-text">Career Discovery</span>
+    </button>
+    <button class="nav-btn-3d" onclick="App.showSection('mentors')" data-translate="Mentor Matching">
+      <span class="nav-icon">👥</span>
+      <span class="nav-text">Mentor Matching</span>
+    </button>
+    <button class="nav-btn-3d" onclick="App.showSection('skills')" data-translate="Skill Development">
+      <span class="nav-icon">📚</span>
+      <span class="nav-text">Skill Development</span>
+    </button>
+    <button class="nav-btn-3d" onclick="App.showSection('resources')" data-translate="Resources">
+      <span class="nav-icon">📁</span>
+      <span class="nav-text">Resources</span>
+    </button>
+    <button class="nav-btn-3d" onclick="App.showSection('progress')" data-translate="My Progress">
+      <span class="nav-icon">📊</span>
+      <span class="nav-text">My Progress</span>
+    </button>
+    <button class="nav-btn-3d" onclick="App.showSection('assessment')" data-translate="Career Quiz">
+      <span class="nav-icon">🎯</span>
+      <span class="nav-text">Career Quiz</span>
+    </button>
+  </nav>
+
+  <main class="main-3d">
+    <!-- Career Discovery Section -->
+    <section id="career" class="section-3d active">
+      <div class="card-3d card-glow">
+        <div class="card-header-3d">
+          <h2 class="title-3d" data-translate="Career Discovery">
+            <span class="title-icon">🔍</span> Career Discovery
+          </h2>
+          <div class="title-decoration"></div>
+        </div>
+        <p class="card-text-3d" data-translate="Select your interests">Select your interests to explore 3D career paths:</p>
+        
+        <div class="select-3d-wrapper">
+          <select class="select-3d" onchange="App.showCareerSuggestion(this.value)">
+            <option value="">✨ Choose an interest</option>
+            <option value="tech">💻 Technology</option>
+            <option value="art">🎨 Art & Design</option>
+            <option value="agri">🌾 Agriculture</option>
+            <option value="medical">🏥 Medical</option>
+            <option value="arch">🏛️ Architecture</option>
+            <option value="teaching">📚 Teaching</option>
+          </select>
+          <div class="select-glow"></div>
+        </div>
+        
+        <div id="career-result" class="career-result-3d"></div>
+      </div>
+
+      <div class="card-3d">
+        <h3 class="subtitle-3d" data-translate="Trending Careers">
+          <span class="trending-icon">📈</span> Trending Careers in Your Area
+        </h3>
+        <div class="grid-3d" id="trendingCareers">
+          <!-- Will be populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentor Matching Section -->
+    <section id="mentors" class="section-3d">
+      <div class="card-3d">
+        <div class="card-header-3d">
+          <h2 class="title-3d" data-translate="Mentor Matching">
+            <span class="title-icon">👥</span> Mentor Matching
+          </h2>
+          <div class="filter-3d-wrapper">
+            <select class="filter-3d" id="mentorFilter" onchange="App.filterMentors()">
+              <option value="">📍 All Villages</option>
+              <option value="Rampur">Rampur</option>
+              <option value="Nagpur">Nagpur</option>
+              <option value="Any">Any Village</option>
+            </select>
+          </div>
+        </div>
+        <div id="mentorList" class="mentor-grid-3d">
+          <div class="loader-3d"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill Development Section -->
+    <section id="skills" class="section-3d">
+      <div class="card-3d">
+        <h2 class="title-3d" data-translate="Skill Development">
+          <span class="title-icon">📚</span> Skill Development
+        </h2>
+        <div class="filters-3d">
+          <div class="filter-3d-wrapper">
+            <select class="filter-3d" id="skillCategory" onchange="App.filterResources()">
+              <option value="">📂 All Categories</option>
+              <option value="Technology">💻 Technology</option>
+              <option value="Medical">🏥 Medical</option>
+              <option value="Agriculture">🌾 Agriculture</option>
+              <option value="Design">🎨 Design</option>
+              <option value="Career">🎯 Career</option>
+            </select>
+          </div>
+        </div>
+        <div id="resourceList" class="resource-grid-3d">
+          <div class="loader-3d"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section-3d">
+      <div class="card-3d">
+        <h2 class="title-3d" data-translate="Resources">
+          <span class="title-icon">📁</span> Resource Library
+        </h2>
+        <div class="filters-3d">
+          <div class="filter-3d-wrapper">
+            <select class="filter-3d" id="resourceCategory" onchange="App.filterResources()">
+              <option value="">📂 All Categories</option>
+              <option value="Technology">💻 Technology</option>
+              <option value="Medical">🏥 Medical</option>
+              <option value="Agriculture">🌾 Agriculture</option>
+              <option value="Career">🎯 Career</option>
+            </select>
+          </div>
+        </div>
+        <div id="allResourcesList" class="resource-grid-3d">
+          <div class="loader-3d"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress" class="section-3d">
+      <div class="card-3d">
+        <h2 class="title-3d" data-translate="My Progress">
+          <span class="title-icon">📊</span> My Learning Progress
+        </h2>
+        
+        <div class="stats-3d" id="progressStats">
+          <div class="stat-card-3d stat-glow">
+            <div class="stat-number-3d" id="totalResources">0</div>
+            <div class="stat-label-3d" data-translate="Resources Viewed">Resources Viewed</div>
+            <div class="stat-icon">📚</div>
+          </div>
+          <div class="stat-card-3d stat-glow">
+            <div class="stat-number-3d" id="completedResources">0</div>
+            <div class="stat-label-3d" data-translate="Completed">Completed</div>
+            <div class="stat-icon">✅</div>
+          </div>
+          <div class="stat-card-3d stat-glow">
+            <div class="stat-number-3d" id="downloadCount">0</div>
+            <div class="stat-label-3d" data-translate="Downloads">Downloads</div>
+            <div class="stat-icon">📥</div>
+          </div>
+        </div>
+        
+        <h3 class="subtitle-3d" data-translate="Recently Viewed">
+          <span class="recent-icon">⏱️</span> Recently Viewed
+        </h3>
+        <div id="recentActivity" class="activity-grid-3d"></div>
+      </div>
+    </section>
+
+    <!-- Career Assessment Section -->
+    <section id="assessment" class="section-3d">
+      <div class="card-3d card-glow">
+        <h2 class="title-3d" data-translate="Career Quiz">
+          <span class="title-icon">🎯</span> Career Assessment Quiz
+        </h2>
+        <p class="card-text-3d" data-translate="Answer questions">
+          Answer in your preferred language for personalized 3D career recommendations
+        </p>
+        
+        <div id="quiz" class="quiz-container-3d"></div>
+        <button id="submitQuiz" class="btn-3d btn-primary-3d" style="display: none;" onclick="App.submitQuiz()">
+          <span class="btn-icon">✨</span>
+          <span data-translate="See Results">See Results</span>
+        </button>
+        <div id="quizResults" class="quiz-results-3d"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3D Booking Modal -->
+  <div id="bookingModal" class="modal-3d">
+    <div class="modal-content-3d">
+      <h3 class="modal-title-3d" data-translate="Book Session">📅 Book Mentor Session</h3>
+      <div class="modal-body-3d">
+        <div class="input-3d-wrapper">
+          <input type="date" id="bookingDate" class="input-3d">
+          <div class="input-glow"></div>
+        </div>
+        <div class="input-3d-wrapper">
+          <input type="time" id="bookingTime" class="input-3d">
+          <div class="input-glow"></div>
+        </div>
+      </div>
+      <div class="modal-buttons-3d">
+        <button class="btn-3d btn-confirm-3d" onclick="App.confirmBooking()">
+          <span class="btn-icon">✓</span>
+          <span data-translate="Confirm">Confirm</span>
+        </button>
+        <button class="btn-3d btn-cancel-3d" onclick="App.closeModal()">
+          <span class="btn-icon">✗</span>
+          <span data-translate="Cancel">Cancel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer-3d">
+    <div class="footer-content">
+      <p>© 2024 Career Discovery 3D Platform</p>
+      <div class="language-badges">
+        <span class="lang-badge">🇮🇳 हिन्दी</span>
+        <span class="lang-badge">🇮🇳 मराठी</span>
+        <span class="lang-badge">🇮🇳 ಕನ್ನಡ</span>
+        <span class="lang-badge">🇮🇳 తెలుగు</span>
+        <span class="lang-badge">🇮🇳 தமிழ்</span>
+        <span class="lang-badge">🇬🇧 English</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

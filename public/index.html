@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Login - Career Discovery 3D</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #1a2f3f, #0b1a24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    /* 3D Animated Background */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        repeating-linear-gradient(45deg, rgba(58, 175, 169, 0.05) 0px, rgba(58, 175, 169, 0.05) 20px, 
+                                  rgba(43, 122, 120, 0.05) 20px, rgba(43, 122, 120, 0.05) 40px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    /* Floating 3D Spheres */
+    .floating-sphere {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #3aafa9, #2b7a78);
+      opacity: 0.15;
+      filter: blur(40px);
+      animation: float 15s infinite ease-in-out;
+      z-index: 0;
+    }
+    
+    .sphere-1 {
+      width: 300px;
+      height: 300px;
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+    
+    .sphere-2 {
+      width: 400px;
+      height: 400px;
+      bottom: -150px;
+      right: -100px;
+      background: linear-gradient(145deg, #ff7e5f, #feb47b);
+      animation-delay: -5s;
+    }
+    
+    .sphere-3 {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(145deg, #a8e6cf, #d4edf5);
+      animation-delay: -10s;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(50px, 30px) scale(1.1); }
+      50% { transform: translate(20px, -40px) scale(0.9); }
+      75% { transform: translate(-30px, 20px) scale(1.05); }
+    }
+    
+    /* Main Container */
+    .container {
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      perspective: 1000px;
+    }
+    
+    /* 3D Card */
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 2.5rem 2rem;
+      border-radius: 30px;
+      box-shadow: 
+        0 50px 70px -20px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+        0 0 30px rgba(58, 175, 169, 0.3);
+      transform: rotateX(5deg) rotateY(-2deg) translateZ(20px);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      animation: cardAppear 1s ease-out;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .card:hover {
+      transform: rotateX(2deg) rotateY(-1deg) translateZ(40px);
+      box-shadow: 
+        0 70px 90px -20px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+        0 0 50px rgba(58, 175, 169, 0.5);
+    }
+    
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: rotateX(20deg) rotateY(-10deg) translateZ(-100px);
+      }
+      to {
+        opacity: 1;
+        transform: rotateX(5deg) rotateY(-2deg) translateZ(20px);
+      }
+    }
+    
+    /* Card Glow Effect */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, #3aafa9, #2b7a78, #17252a, #3aafa9);
+      border-radius: 32px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      filter: blur(10px);
+    }
+    
+    .card:hover::before {
+      opacity: 0.5;
+      animation: borderRotate 3s linear infinite;
+    }
+    
+    @keyframes borderRotate {
+      0% { filter: blur(10px) hue-rotate(0deg); }
+      100% { filter: blur(10px) hue-rotate(360deg); }
+    }
+    
+    h1 {
+      color: #17252a;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      text-shadow: 
+        2px 2px 0 rgba(58, 175, 169, 0.3),
+        4px 4px 0 rgba(0, 0, 0, 0.1);
+      transform: translateZ(30px);
+    }
+    
+    .subtitle {
+      color: #2b7a78;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transform: translateZ(20px);
+    }
+    
+    /* 3D Tabs */
+    .tab-container {
+      display: flex;
+      margin-bottom: 2rem;
+      background: rgba(222, 242, 241, 0.3);
+      border-radius: 50px;
+      padding: 0.3rem;
+      transform: translateZ(25px);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.8rem;
+      cursor: pointer;
+      color: #2b7a78;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tab::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .tab:hover::before {
+      left: 100%;
+    }
+    
+    .tab.active {
+      background: linear-gradient(145deg, #3aafa9, #2b7a78);
+      color: white;
+      box-shadow: 
+        0 5px 15px rgba(58, 175, 169, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+      transform: translateY(-2px) scale(1.05);
+    }
+    
+    /* 3D Form Elements */
+    .form-group {
+      margin-bottom: 1.8rem;
+      transform: translateZ(15px);
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #17252a;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transform: translateZ(10px);
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: none;
+      background: rgba(222, 242, 241, 0.3);
+      border-radius: 15px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 5px 15px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(58, 175, 169, 0.2) inset;
+      transform: translateZ(5px);
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      background: white;
+      box-shadow: 
+        0 10px 25px rgba(58, 175, 169, 0.3),
+        0 0 0 2px #3aafa9 inset;
+      transform: translateY(-3px) translateZ(10px);
+    }
+    
+    /* 3D Button */
+    button {
+      width: 100%;
+      padding: 1.2rem;
+      background: linear-gradient(145deg, #3aafa9, #2b7a78);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 
+        0 10px 20px rgba(43, 122, 120, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+      transform: translateY(0) translateZ(20px);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    button:hover {
+      transform: translateY(-5px) translateZ(30px);
+      box-shadow: 
+        0 20px 30px rgba(43, 122, 120, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    }
+    
+    button:hover::before {
+      left: 100%;
+    }
+    
+    button:active {
+      transform: translateY(0) translateZ(10px);
+      box-shadow: 
+        0 5px 10px rgba(43, 122, 120, 0.4);
+    }
+    
+    /* Message Styles */
+    .message {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 0.95rem;
+      display: none;
+      animation: messagePop 0.3s ease;
+      transform: translateZ(15px);
+    }
+    
+    @keyframes messagePop {
+      from {
+        opacity: 0;
+        transform: scale(0.8) translateZ(0);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateZ(15px);
+      }
+    }
+    
+    .message.error {
+      background: rgba(255, 200, 200, 0.9);
+      color: #c33;
+      border: 1px solid #fcc;
+      box-shadow: 0 5px 15px rgba(255, 0, 0, 0.1);
+    }
+    
+    .message.success {
+      background: rgba(200, 255, 200, 0.9);
+      color: #3a5;
+      border: 1px solid #cfc;
+      box-shadow: 0 5px 15px rgba(0, 255, 0, 0.1);
+    }
+    
+    /* Interest Tags 3D */
+    .interests-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+      transform: translateZ(20px);
+    }
+    
+    .interest-tag {
+      background: rgba(222, 242, 241, 0.5);
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      box-shadow: 
+        0 5px 10px rgba(0, 0, 0, 0.1),
+        0 0 0 1px rgba(58, 175, 169, 0.2) inset;
+      transform: translateZ(5px);
+    }
+    
+    .interest-tag:hover {
+      transform: translateY(-3px) translateZ(15px);
+      box-shadow: 
+        0 10px 20px rgba(58, 175, 169, 0.3),
+        0 0 0 1px #3aafa9 inset;
+    }
+    
+    .interest-tag.selected {
+      background: linear-gradient(145deg, #3aafa9, #2b7a78);
+      color: white;
+      box-shadow: 
+        0 8px 15px rgba(58, 175, 169, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+      transform: translateY(-2px) translateZ(10px);
+    }
+    
+    .footer-text {
+      text-align: center;
+      margin-top: 2rem;
+      color: #2b7a78;
+      font-size: 0.9rem;
+      transform: translateZ(10px);
+    }
+    
+    .footer-text a {
+      color: #3aafa9;
+      text-decoration: none;
+      font-weight: 700;
+      position: relative;
+    }
+    
+    .footer-text a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3aafa9, #2b7a78);
+      transition: width 0.3s ease;
+    }
+    
+    .footer-text a:hover::after {
+      width: 100%;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .card {
+        transform: rotateX(2deg) rotateY(0deg) translateZ(10px);
+        padding: 2rem 1.5rem;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating 3D Spheres -->
+  <div class="floating-sphere sphere-1"></div>
+  <div class="floating-sphere sphere-2"></div>
+  <div class="floating-sphere sphere-3"></div>
+
+  <div class="container">
+    <div class="card">
+      <h1>✨ Career Discovery</h1>
+      <p class="subtitle">Empowering Rural Students in 3D</p>
+      
+      <div class="tab-container">
+        <div class="tab active" onclick="switchTab('login')">Login</div>
+        <div class="tab" onclick="switchTab('register')">Register</div>
+      </div>
+      
+      <!-- Login Form -->
+      <div id="loginForm">
+        <div class="form-group">
+          <label for="loginUsername">👤 Username</label>
+          <input type="text" id="loginUsername" placeholder="Enter username" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="loginPassword">🔒 Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required>
+        </div>
+        
+        <button onclick="handleLogin()">Login →</button>
+        
+        <div id="loginMessage" class="message"></div>
+      </div>
+      
+      <!-- Register Form -->
+      <div id="registerForm" style="display: none;">
+        <div class="form-group">
+          <label for="regFullname">👤 Full Name</label>
+          <input type="text" id="regFullname" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="regUsername">📝 Username</label>
+          <input type="text" id="regUsername" placeholder="Choose username" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="regPassword">🔒 Password</label>
+          <input type="password" id="regPassword" placeholder="Create password (min 6 chars)" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="regVillage">🏘️ Village/Town</label>
+          <input type="text" id="regVillage" placeholder="Enter your village" required>
+        </div>
+
+        <div class="form-group">
+          <label for="preferredLanguage">🌐 Preferred Language</label>
+          <select id="preferredLanguage">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>🎯 Interests (select multiple)</label>
+          <div class="interests-group">
+            <span class="interest-tag" data-value="Technology">💻 Technology</span>
+            <span class="interest-tag" data-value="Medical">🏥 Medical</span>
+            <span class="interest-tag" data-value="Agriculture">🌾 Agriculture</span>
+            <span class="interest-tag" data-value="Design">🎨 Design</span>
+            <span class="interest-tag" data-value="Teaching">📚 Teaching</span>
+          </div>
+        </div>
+        
+        <button onclick="handleRegister()">Register →</button>
+        
+        <div id="registerMessage" class="message"></div>
+      </div>
+      
+      <div class="footer-text">
+        <a href="#">🌟 Learn more</a> about our 3D platform
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedInterests = [];
+    
+    function switchTab(tab) {
+      const tabs = document.querySelectorAll('.tab');
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      
+      if (tab === 'login') {
+        tabs[0].classList.add('active');
+        tabs[1].classList.remove('active');
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+      } else {
+        tabs[0].classList.remove('active');
+        tabs[1].classList.add('active');
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+      }
+    }
+    
+    document.querySelectorAll('.interest-tag').forEach(tag => {
+      tag.addEventListener('click', function() {
+        const value = this.dataset.value;
+        this.classList.toggle('selected');
+        
+        if (this.classList.contains('selected')) {
+          selectedInterests.push(value);
+        } else {
+          selectedInterests = selectedInterests.filter(i => i !== value);
+        }
+      });
+    });
+    
+    async function handleLogin() {
+      const username = document.getElementById('loginUsername').value;
+      const password = document.getElementById('loginPassword').value;
+      const messageDiv = document.getElementById('loginMessage');
+      
+      if (!username || !password) {
+        messageDiv.className = 'message error';
+        messageDiv.textContent = 'Please fill in all fields';
+        messageDiv.style.display = 'block';
+        return;
+      }
+      
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          messageDiv.className = 'message success';
+          messageDiv.textContent = '✨ Login successful! Redirecting...';
+          messageDiv.style.display = 'block';
+          
+          localStorage.setItem('user', JSON.stringify(data.user));
+          
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1500);
+        } else {
+          messageDiv.className = 'message error';
+          messageDiv.textContent = data.message;
+          messageDiv.style.display = 'block';
+        }
+      } catch (error) {
+        messageDiv.className = 'message error';
+        messageDiv.textContent = 'Login failed. Please try again.';
+        messageDiv.style.display = 'block';
+      }
+    }
+    
+    async function handleRegister() {
+      const fullname = document.getElementById('regFullname').value;
+      const username = document.getElementById('regUsername').value;
+      const password = document.getElementById('regPassword').value;
+      const village = document.getElementById('regVillage').value;
+      const preferredLanguage = document.getElementById('preferredLanguage').value;
+      const messageDiv = document.getElementById('registerMessage');
+      
+      if (!fullname || !username || !password || !village) {
+        messageDiv.className = 'message error';
+        messageDiv.textContent = 'Please fill in all fields';
+        messageDiv.style.display = 'block';
+        return;
+      }
+
+      if (password.length < 6) {
+        messageDiv.className = 'message error';
+        messageDiv.textContent = 'Password must be at least 6 characters';
+        messageDiv.style.display = 'block';
+        return;
+      }
+      
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fullname,
+            username,
+            password,
+            village,
+            interests: selectedInterests,
+            preferred_language: preferredLanguage
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          messageDiv.className = 'message success';
+          messageDiv.textContent = '✅ Registration successful! Please login.';
+          messageDiv.style.display = 'block';
+          
+          document.getElementById('regFullname').value = '';
+          document.getElementById('regUsername').value = '';
+          document.getElementById('regPassword').value = '';
+          document.getElementById('regVillage').value = '';
+          document.getElementById('preferredLanguage').value = 'en';
+          document.querySelectorAll('.interest-tag').forEach(tag => tag.classList.remove('selected'));
+          selectedInterests = [];
+          
+          setTimeout(() => switchTab('login'), 2000);
+        } else {
+          messageDiv.className = 'message error';
+          messageDiv.textContent = data.message;
+          messageDiv.style.display = 'block';
+        }
+      } catch (error) {
+        messageDiv.className = 'message error';
+        messageDiv.textContent = 'Registration failed. Please try again.';
+        messageDiv.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
